@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>专属女友菜单</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 引入可爱中文字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 爱心飘落容器 -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- 主菜单容器 -->
+    <div class="menu-wrapper">
+        <!-- 菜单头部 -->
+        <header class="menu-header">
+            <div class="decoration left">💕</div>
+            <div class="header-content">
+                <h1 class="menu-title">专属女友菜单</h1>
+                <p class="menu-subtitle">请放心点单 · 本店永不打烊 · 支持无限续杯</p>
+                <div class="header-divider">
+                    <span>❦</span>
+                </div>
+            </div>
+            <div class="decoration right">💕</div>
+        </header>
+
+        <!-- 菜单内容区 -->
+        <main class="menu-content">
+            <!-- 饮品区 -->
+            <section class="menu-section" data-category="drink">
+                <h2 class="section-title">
+                    <span class="title-icon">🧋</span>
+                    饮品区
+                    <span class="title-emoji">✨</span>
+                </h2>
+                <div class="menu-grid">
+                    <div class="menu-item" data-name="暖心奶茶" data-desc="暖心暖胃，更暖你~" data-detail="选用顶级红茶叶，加入爱心满满的鲜奶，甜度刚好是你微笑的甜度。每一口都是温暖的拥抱，喝完不准说不好喝！">
+                        <div class="item-emoji">🧋</div>
+                        <div class="item-name">暖心奶茶</div>
+                        <div class="item-desc">暖心暖胃，更暖你~</div>
+                    </div>
+                    <div class="menu-item" data-name="快乐汽水" data-desc="咕噜咕噜，快乐冒泡！" data-detail="碳酸气泡在舌尖跳舞，就像见到你时心跳的节奏。喝一口快乐翻倍，喝两瓶...两瓶怕你太撑啦！">
+                        <div class="item-emoji">🥤</div>
+                        <div class="item-name">快乐汽水</div>
+                        <div class="item-desc">咕噜咕噜，快乐冒泡！</div>
+                    </div>
+                    <div class="menu-item" data-name="甜甜果汁" data-desc="100%纯甜，零添加苦涩~" data-detail="新鲜水果鲜榨而成，不含任何添加剂，甜度来自天然果糖——就像我对你的喜欢，纯天然无添加！">
+                        <div class="item-emoji">🍹</div>
+                        <div class="item-name">甜甜果汁</div>
+                        <div class="item-desc">100%纯甜，零添加苦涩~</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 宠爱区 -->
+            <section class="menu-section" data-category="love">
+                <h2 class="section-title">
+                    <span class="title-icon">🥰</span>
+                    宠爱区
+                    <span class="title-emoji">💖</span>
+                </h2>
+                <div class="menu-grid">
+                    <div class="menu-item" data-name="公主抱抱" data-desc="抱抱充电，电量满格！" data-detail="专业抱抱二十年，手法娴熟，力度适中。抱完原地满血复活，副作用是可能会上瘾，一天不抱就浑身难受~">
+                        <div class="item-emoji">🤗</div>
+                        <div class="item-name">公主抱抱</div>
+                        <div class="item-desc">抱抱充电，电量满格！</div>
+                    </div>
+                    <div class="menu-item" data-name="全身按摩" data-desc="祖传手艺，包您满意~" data-detail="师从无名隐士，习得推拿绝学。肩颈腰背四肢全覆盖，按完神清气爽，飘飘欲仙。温馨提示：可能会舒服到睡着哦~">
+                        <div class="item-emoji">💆‍♀️</div>
+                        <div class="item-name">全身按摩</div>
+                        <div class="item-desc">祖传手艺，包您满意~</div>
+                    </div>
+                    <div class="menu-item" data-name="专属陪伴" data-desc="24小时在线，随叫随到！" data-detail="无论白天黑夜，刮风下雨，只要你一声令下，立刻闪现到你身边。本服务全年无休，保质保量，假一赔十！">
+                        <div class="item-emoji">🫂</div>
+                        <div class="item-name">专属陪伴</div>
+                        <div class="item-desc">24小时在线，随叫随到！</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 撒娇区 -->
+            <section class="menu-section" data-category="cute">
+                <h2 class="section-title">
+                    <span class="title-icon">🎀</span>
+                    撒娇区
+                    <span class="title-emoji">🌸</span>
+                </h2>
+                <div class="menu-grid">
+                    <div class="menu-item" data-name="嘤嘤嘤套餐" data-desc="专业嘤嘤嘤，听了心都化~" data-detail="嘤嘤嘤~人家要这个嘛~好不好嘛~求求你啦~（此处配合眨眼睛+拽衣角）本套餐杀伤力极大，请谨慎使用！">
+                        <div class="item-emoji">🥺</div>
+                        <div class="item-name">嘤嘤嘤套餐</div>
+                        <div class="item-desc">专业嘤嘤嘤，听了心都化~</div>
+                    </div>
+                    <div class="menu-item" data-name="要亲亲" data-desc="此处需要亲亲才能继续~" data-detail="亲一下就好，真的就一下！...哎呀再亲一下嘛~最后一下！......好吧我承认，亲多少下都不够~">
+                        <div class="item-emoji">😘</div>
+                        <div class="item-name">要亲亲</div>
+                        <div class="item-desc">此处需要亲亲才能继续~</div>
+                    </div>
+                    <div class="menu-item" data-name="求关注" data-desc="看看我看看我，你的小可爱在这里！" data-detail="你在干嘛呀？怎么不理我？是不是外面有别的猫了？快看看我嘛，我比手机好看一百倍！一千倍！">
+                        <div class="item-emoji">🐱</div>
+                        <div class="item-name">求关注</div>
+                        <div class="item-desc">看看我看看我，你的小可爱在这里！</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 特权区 -->
+            <section class="menu-section" data-category="vip">
+                <h2 class="section-title">
+                    <span class="title-icon">👑</span>
+                    特权区
+                    <span class="title-emoji">⭐</span>
+                </h2>
+                <div class="menu-grid">
+                    <div class="menu-item" data-name="置顶特权" data-desc="你永远是我的No.1" data-detail="微信置顶、心里置顶、人生置顶。消息秒回，电话秒接，你的事永远排在第一位。其他人？让他们排队去吧~">
+                        <div class="item-emoji">📌</div>
+                        <div class="item-name">置顶特权</div>
+                        <div class="item-desc">你永远是我的No.1</div>
+                    </div>
+                    <div class="menu-item" data-name="无理取闹券" data-desc="有效期内无限使用" data-detail="本券支持：不讲道理、任性妄为、翻旧账、吃醋生气等全部无理取闹行为。有效期：永久。使用次数：不限。最终解释权归你所有！">
+                        <div class="item-emoji">🎫</div>
+                        <div class="item-name">无理取闹券</div>
+                        <div class="item-desc">有效期内无限使用</div>
+                    </div>
+                    <div class="menu-item" data-name="免死金牌" data-desc="犯错一次，自动原谅" data-detail="不小心惹你生气了？别怕！出示此金牌，自动获得一次被无条件原谅的机会。注意：使用后CD时间为一个拥抱~">
+                        <div class="item-emoji">🥇</div>
+                        <div class="item-name">免死金牌</div>
+                        <div class="item-desc">犯错一次，自动原谅</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 道歉专区 -->
+            <section class="menu-section" data-category="sorry">
+                <h2 class="section-title">
+                    <span class="title-icon">🙇</span>
+                    道歉专区
+                    <span class="title-emoji">💐</span>
+                </h2>
+                <div class="menu-grid">
+                    <div class="menu-item" data-name="乖乖认错" data-desc="态度诚恳，绝不再犯！" data-detail="我错了！我真的错了！我从一开始就不应该...（走错片场）总之千错万错都是我的错，您大人有大量，原谅我这一次吧！">
+                        <div class="item-emoji">😣</div>
+                        <div class="item-name">乖乖认错</div>
+                        <div class="item-desc">态度诚恳，绝不再犯！</div>
+                    </div>
+                    <div class="menu-item" data-name="哄人套餐" data-desc="甜言蜜语+实际行动，双管齐下" data-detail="包含：真诚道歉×1、甜言蜜语×N、爱心投喂×1、深情拥抱×1、陪聊服务不限时。一站式解决所有不开心，无效退款！">
+                        <div class="item-emoji">🎁</div>
+                        <div class="item-name">哄人套餐</div>
+                        <div class="item-desc">甜言蜜语+实际行动，双管齐下</div>
+                    </div>
+                    <div class="menu-item" data-name="写检讨书" data-desc="手写500字，字字真心" data-detail="亲爱的宝贝：本人深刻认识到自己的错误，现作出如下检讨...（此处省略500字）保证人：最爱你的男朋友。日期：每一天。">
+                        <div class="item-emoji">📝</div>
+                        <div class="item-name">写检讨书</div>
+                        <div class="item-desc">手写500字，字字真心</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 惊喜区 -->
+            <section class="menu-section" data-category="surprise">
+                <h2 class="section-title">
+                    <span class="title-icon">✨</span>
+                    惊喜区
+                    <span class="title-emoji">🎉</span>
+                </h2>
+                <div class="menu-grid">
+                    <div class="menu-item" data-name="陪追剧" data-desc="纸巾备好，陪你哭陪你笑" data-detail="甜宠剧陪你尖叫，虐恋剧陪你流泪，悬疑剧陪你分析。剧集可以烂，但陪你追剧的人必须帅。中场休息提供按摩和投喂服务~">
+                        <div class="item-emoji">📺</div>
+                        <div class="item-name">陪追剧</div>
+                        <div class="item-desc">纸巾备好，陪你哭陪你笑</div>
+                    </div>
+                    <div class="menu-item" data-name="陪聊天" data-desc="从诗词歌赋谈到人生哲学" data-detail="天文地理、明星八卦、职场吐槽、未来规划，什么话题都能接。你说我听，你不说我逗你说。聊到半夜三更也不喊困！">
+                        <div class="item-emoji">💬</div>
+                        <div class="item-name">陪聊天</div>
+                        <div class="item-desc">从诗词歌赋谈到人生哲学</div>
+                    </div>
+                    <div class="menu-item" data-name="陪打游戏" data-desc="带你飞，绝不坑队友" data-detail="无论你是峡谷召唤师、特种兵、还是农场主，本人都能完美适配。carry全场保护你，人头让给你，装备让给你，输了锅我背！">
+                        <div class="item-emoji">🎮</div>
+                        <div class="item-name">陪打游戏</div>
+                        <div class="item-desc">带你飞，绝不坑队友</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 分享按钮 -->
+        <div class="share-section">
+            <button class="share-btn" id="shareBtn">
+                <span class="share-icon">📤</span>
+                <span>生成分享二维码</span>
+            </button>
+            <p class="share-hint">点我生成二维码，截图发给TA 💕</p>
+        </div>
+
+        <!-- 菜单底部 -->
+        <footer class="menu-footer">
+            <p>🌷 本菜单最终解释权归你的小可爱所有 🌷</p>
+            <p class="footer-heart">❤ 爱你哟 ❤</p>
+        </footer>
+    </div>
+
+    <!-- 二维码分享弹窗 -->
+    <div class="modal-overlay" id="qrOverlay">
+        <div class="modal-content qr-modal">
+            <button class="modal-close" id="qrClose">✕</button>
+            <div class="modal-emoji">📱</div>
+            <h3 class="modal-title">分享专属菜单</h3>
+            <p class="modal-desc">截图保存二维码，发给那个TA~</p>
+            <div class="qr-container" id="qrContainer"></div>
+            <p class="qr-url" id="qrUrl"></p>
+            <button class="modal-btn" id="qrCopyBtn">复制链接 🔗</button>
+        </div>
+    </div>
+
+    <!-- 详情弹窗 -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">✕</button>
+            <div class="modal-emoji" id="modalEmoji">💕</div>
+            <h3 class="modal-title" id="modalTitle">标题</h3>
+            <p class="modal-desc" id="modalDesc">描述</p>
+            <div class="modal-divider">❦</div>
+            <p class="modal-detail" id="modalDetail">详情内容</p>
+            <button class="modal-btn" id="modalBtn">收下这份爱 💝</button>
+        </div>
+    </div>
+
+    <!-- 引入二维码生成库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

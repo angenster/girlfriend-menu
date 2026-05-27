@@ -1,0 +1,680 @@
+/* ============================
+   专属女友菜单 - 样式表
+   甜美可爱浪漫风
+   ============================ */
+
+/* CSS变量定义，统一配色 */
+:root {
+    --bg-gradient-start: #ffeef8;
+    --bg-gradient-end: #fff0f5;
+    --paper-bg: #fffbf7;
+    --primary-pink: #ff6b9d;
+    --secondary-pink: #ff8fab;
+    --light-pink: #ffb6c1;
+    --soft-pink: #ffd1dc;
+    --text-dark: #5a4a4a;
+    --text-medium: #7a6a6a;
+    --text-light: #9a8a8a;
+    --white: #ffffff;
+    --shadow-pink: rgba(255, 107, 157, 0.15);
+    --shadow-soft: rgba(0, 0, 0, 0.08);
+    --border-radius: 16px;
+    --border-radius-sm: 12px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 全局重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 50%, #ffe4e1 100%);
+    min-height: 100vh;
+    color: var(--text-dark);
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ============================
+   爱心飘落动画背景
+   ============================ */
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.floating-heart {
+    position: absolute;
+    top: -50px;
+    font-size: 20px;
+    animation: fall linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg) scale(0.5);
+        opacity: 0;
+    }
+}
+
+/* ============================
+   菜单主容器 - 模拟纸质菜单
+   ============================ */
+.menu-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+/* 平板以上加大边距 */
+@media (min-width: 768px) {
+    .menu-wrapper {
+        margin: 50px auto;
+        padding: 0 25px;
+    }
+}
+
+/* ============================
+   菜单头部
+   ============================ */
+.menu-header {
+    background: var(--paper-bg);
+    border-radius: var(--border-radius);
+    padding: 35px 20px;
+    text-align: center;
+    box-shadow:
+        0 4px 20px var(--shadow-soft),
+        0 0 60px var(--shadow-pink);
+    position: relative;
+    margin-bottom: 25px;
+    /* 纸质纹理效果 */
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 28px,
+            rgba(255, 182, 193, 0.08) 28px,
+            rgba(255, 182, 193, 0.08) 29px
+        );
+}
+
+/* 装饰爱心 */
+.decoration {
+    position: absolute;
+    font-size: 28px;
+    animation: pulse 2s ease-in-out infinite;
+    opacity: 0.8;
+}
+
+.decoration.left {
+    top: 15px;
+    left: 15px;
+}
+
+.decoration.right {
+    top: 15px;
+    right: 15px;
+    animation-delay: 1s;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.menu-title {
+    font-family: 'ZCOOL KuaiLe', 'Noto Sans SC', cursive;
+    font-size: 2.2rem;
+    color: var(--primary-pink);
+    text-shadow: 2px 2px 4px var(--shadow-pink);
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+}
+
+.menu-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-bottom: 12px;
+    font-weight: 400;
+}
+
+.header-divider {
+    color: var(--secondary-pink);
+    font-size: 1.2rem;
+    opacity: 0.6;
+}
+
+/* ============================
+   菜单分类区域
+   ============================ */
+.menu-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.menu-section {
+    background: var(--paper-bg);
+    border-radius: var(--border-radius);
+    padding: 25px 20px;
+    box-shadow: 0 2px 15px var(--shadow-soft);
+    transition: var(--transition);
+    /* 淡粉色左边框装饰 */
+    border-left: 4px solid var(--soft-pink);
+    /* 入场动画初始状态 */
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.menu-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 不同分类的左边框颜色 */
+.menu-section[data-category="drink"] { border-left-color: #ffaaa7; }
+.menu-section[data-category="love"] { border-left-color: #ff8fab; }
+.menu-section[data-category="cute"] { border-left-color: #ffb6c1; }
+.menu-section[data-category="vip"] { border-left-color: #ffd700; }
+.menu-section[data-category="sorry"] { border-left-color: #b8c5d6; }
+.menu-section[data-category="surprise"] { border-left-color: #c9b1ff; }
+
+/* 区域标题 */
+.section-title {
+    font-family: 'ZCOOL KuaiLe', cursive;
+    font-size: 1.3rem;
+    color: var(--text-dark);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.title-icon {
+    font-size: 1.5rem;
+}
+
+.title-emoji {
+    font-size: 1.1rem;
+    opacity: 0.7;
+}
+
+/* ============================
+   菜单网格布局
+   ============================ */
+.menu-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+/* 平板：两列 */
+@media (min-width: 480px) {
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 桌面：三列 */
+@media (min-width: 768px) {
+    .menu-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+    }
+}
+
+/* ============================
+   菜单项卡片
+   ============================ */
+.menu-item {
+    background: var(--white);
+    border-radius: var(--border-radius-sm);
+    padding: 18px 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 卡片悬停效果 */
+.menu-item:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 8px 25px var(--shadow-pink);
+    border-color: var(--soft-pink);
+}
+
+/* 点击时的波纹效果占位 */
+.menu-item:active {
+    transform: translateY(-2px) scale(0.98);
+}
+
+/* 卡片顶部装饰线 */
+.menu-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 3px;
+    background: var(--soft-pink);
+    border-radius: 0 0 4px 4px;
+    opacity: 0.5;
+    transition: var(--transition);
+}
+
+.menu-item:hover::before {
+    width: 80px;
+    opacity: 1;
+    background: var(--primary-pink);
+}
+
+/* 菜品emoji */
+.item-emoji {
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+    display: block;
+    transition: var(--transition);
+}
+
+.menu-item:hover .item-emoji {
+    transform: scale(1.15) rotate(-5deg);
+}
+
+/* 菜品名称 */
+.item-name {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text-dark);
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+/* 菜品简介 */
+.item-desc {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    line-height: 1.4;
+}
+
+/* ============================
+   分享区域
+   ============================ */
+.share-section {
+    text-align: center;
+    padding: 10px 0 20px;
+}
+
+.share-btn {
+    background: linear-gradient(135deg, var(--primary-pink), var(--secondary-pink));
+    color: var(--white);
+    border: none;
+    padding: 14px 32px;
+    border-radius: 30px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: 'Noto Sans SC', sans-serif;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px var(--shadow-pink);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.share-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 107, 157, 0.4);
+}
+
+.share-btn:active {
+    transform: translateY(-1px);
+}
+
+.share-icon {
+    font-size: 1.2rem;
+}
+
+.share-hint {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin-top: 10px;
+    opacity: 0.8;
+}
+
+/* ============================
+   二维码弹窗样式
+   ============================ */
+.qr-modal .modal-emoji {
+    animation: none;
+    font-size: 2.5rem;
+}
+
+.qr-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    margin: 15px auto;
+    background: var(--white);
+    border-radius: var(--border-radius-sm);
+    border: 2px dashed var(--soft-pink);
+    width: fit-content;
+}
+
+.qr-container img {
+    display: block;
+    border-radius: 8px;
+}
+
+.qr-url {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    word-break: break-all;
+    margin-bottom: 15px;
+    padding: 0 10px;
+    max-height: 40px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+/* ============================
+   菜单底部
+   ============================ */
+.menu-footer {
+    text-align: center;
+    padding: 25px 15px;
+    color: var(--text-light);
+    font-size: 0.85rem;
+}
+
+.menu-footer p {
+    margin-bottom: 5px;
+}
+
+.footer-heart {
+    color: var(--primary-pink);
+    font-size: 1rem;
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.1); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.1); }
+    70% { transform: scale(1); }
+}
+
+/* ============================
+   弹窗样式
+   ============================ */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    padding: 35px 28px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    transform: scale(0.8) translateY(20px);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 3px solid var(--soft-pink);
+}
+
+.modal-overlay.active .modal-content {
+    transform: scale(1) translateY(0);
+}
+
+/* 弹窗关闭按钮 */
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: var(--soft-pink);
+    color: var(--white);
+    border-radius: 50%;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.modal-close:hover {
+    background: var(--primary-pink);
+    transform: rotate(90deg);
+}
+
+/* 弹窗emoji */
+.modal-emoji {
+    font-size: 3.5rem;
+    margin-bottom: 12px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* 弹窗标题 */
+.modal-title {
+    font-family: 'ZCOOL KuaiLe', cursive;
+    font-size: 1.6rem;
+    color: var(--primary-pink);
+    margin-bottom: 8px;
+}
+
+/* 弹窗描述 */
+.modal-desc {
+    font-size: 0.95rem;
+    color: var(--secondary-pink);
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+/* 弹窗分隔线 */
+.modal-divider {
+    color: var(--light-pink);
+    font-size: 1.2rem;
+    margin: 12px 0;
+    opacity: 0.7;
+}
+
+/* 弹窗详情 */
+.modal-detail {
+    font-size: 0.9rem;
+    color: var(--text-medium);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    text-align: left;
+    background: var(--bg-gradient-start);
+    padding: 15px;
+    border-radius: var(--border-radius-sm);
+}
+
+/* 弹窗按钮 */
+.modal-btn {
+    background: linear-gradient(135deg, var(--primary-pink), var(--secondary-pink));
+    color: var(--white);
+    border: none;
+    padding: 12px 35px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: 'Noto Sans SC', sans-serif;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px var(--shadow-pink);
+}
+
+.modal-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 157, 0.4);
+}
+
+.modal-btn:active {
+    transform: translateY(0);
+}
+
+/* ============================
+   点击爱心特效
+   ============================ */
+.click-heart {
+    position: fixed;
+    pointer-events: none;
+    font-size: 24px;
+    animation: clickHeartFloat 1s ease-out forwards;
+    z-index: 999;
+}
+
+@keyframes clickHeartFloat {
+    0% {
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 1;
+    }
+    50% {
+        transform: translate(-50%, -80px) scale(1.2);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translate(-50%, -120px) scale(0.8);
+        opacity: 0;
+    }
+}
+
+/* ============================
+   响应式调整
+   ============================ */
+@media (max-width: 360px) {
+    .menu-title {
+        font-size: 1.8rem;
+    }
+
+    .section-title {
+        font-size: 1.1rem;
+    }
+
+    .menu-header {
+        padding: 25px 15px;
+    }
+
+    .menu-section {
+        padding: 20px 15px;
+    }
+}
+
+@media (min-width: 768px) {
+    .menu-title {
+        font-size: 2.8rem;
+    }
+
+    .menu-subtitle {
+        font-size: 1rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .item-name {
+        font-size: 1.05rem;
+    }
+
+    .item-desc {
+        font-size: 0.85rem;
+    }
+}
+
+/* ============================
+   打印样式
+   ============================ */
+@media print {
+    .hearts-container,
+    .modal-overlay {
+        display: none !important;
+    }
+
+    body {
+        background: white !important;
+    }
+
+    .menu-wrapper {
+        margin: 0;
+        max-width: 100%;
+    }
+}
